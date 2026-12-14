@@ -1,0 +1,6 @@
+Gerçek,Tahmin olasılığı,Eksik değer sayısı,Hemoglobin,Serum kreatinin,İdrar dansitesi,Hematokrit,İdrarda albümin,En etkili 3 değer
+KBH,0.427,3,12.7,0.9,1.02,42.0,0.0,"Hematokrit, Hemoglobin, Serum kreatinin"
+KBH,0.437,3,15.4,1.2,1.02,44.0,1.0,"İdrarda albümin, Hemoglobin, Hematokrit"
+Sağlıklı,0.587,3,,1.1,1.02,42.0,0.0,"Hemoglobin, Hematokrit, Serum kreatinin"
+Sağlıklı,0.733,4,,0.9,1.02,,0.0,"Hemoglobin, Serum kreatinin, Hematokrit"
+Sağlıklı,0.76,4,,1.1,1.02,,0.0,"Hemoglobin, Hematokrit, Serum kreatinin"
