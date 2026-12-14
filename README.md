@@ -42,16 +42,16 @@ Veride bulunan format hataları (fazladan virgül, tab karakterleri) ve fizyoloj
 
 ## Tahmin arayüzü
 
-- Kan ve idrar tahlili değerleri birim ve yaklaşık referans aralıklarıyla girilir.
+- Kan ve idrar tahlili değerleri birimleriyle girilir. Her değerin altında yaklaşık referans aralığı görünür ve değer girildiği anda "Düşük / Normal / Yüksek" olarak işaretlenir.
 - Temel 5 değer (hemoglobin, serum kreatinin, hematokrit, idrar dansitesi, idrarda albümin) zorunludur; diğerleri boş bırakılabilir ve medyanla doldurulur.
-- Eğitim verisinin fizyolojik aralığı dışındaki değerlerde (ör. potasyum 47) tahmin yapılmaz, kullanıcı uyarılır.
-- Sonuç, KBH olasılığı ve bu tahminde en etkili 6 değer (SHAP) gösterilir.
-- Olasılık %30–70 arasındaysa "belirsiz sonuç, ek tetkik önerilir" uyarısı verilir; çok sayıda alan boşsa düşük güven uyarısı gösterilir.
+- Eğitim verisinin fizyolojik aralığı dışındaki değerlerde (ör. potasyum 47) hesaplama yapılmaz, kullanıcı uyarılır.
+- Sonuç, KBH olasılığı ve %30–70 belirsiz bölgesini gösteren bir risk cetveliyle verilir; yanında bu sonuca en çok etki eden 6 değer (SHAP) gösterilir.
+- Olasılık belirsiz bölgedeyse "ek tetkik önerilir" uyarısı, çok sayıda alan boşsa düşük güven uyarısı çıkar.
 - Girilen değerler hiçbir yere kaydedilmez.
 
-| Örnek KBH hastası | Zorunlu alan uyarısı |
+| KBH örneği | Sağlıklı örneği |
 |:---:|:---:|
-| ![KBH sonucu](figures/arayuz_sonuc_kbh.png) | ![Zorunlu alan](figures/arayuz_zorunlu_alan.png) |
+| ![KBH sonucu](figures/arayuz_sonuc_kbh.png) | ![Sağlıklı sonucu](figures/arayuz_sonuc_saglikli.png) |
 
 ## Klasör yapısı
 ```
@@ -73,21 +73,47 @@ results/     sonuç tabloları (CSV)
 models/      eğitilmiş model
 ```
 
-## Kurulum
+## Kurulum ve çalıştırma
+
+Gerekenler: Python 3.10 veya üstü ve Git.
+
+**1. Repoyu indirin**
+```bash
+git clone https://github.com/FurkanKzltprk/Kronik-Bobrek.git
+cd Kronik-Bobrek
+```
+Git kullanmıyorsanız GitHub sayfasında **Code → Download ZIP** ile indirip klasörü açabilirsiniz.
+
+**2. Sanal ortamı oluşturup açın**
 ```bash
 python -m venv .venv
-source .venv/Scripts/activate      # Windows Git Bash
+```
+| Terminal | Sanal ortamı açma komutu |
+|:--|:--|
+| Windows – Git Bash | `source .venv/Scripts/activate` |
+| Windows – PowerShell | `.venv\Scripts\Activate.ps1` |
+| Windows – CMD | `.venv\Scripts\activate.bat` |
+| macOS / Linux | `source .venv/bin/activate` |
+
+Satırın başında `(.venv)` görünmelidir. PowerShell "script çalıştırma kapalı" hatası verirse bir kez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` çalıştırın.
+
+**3. Paketleri kurun**
+```bash
 pip install -r requirements.txt
 ```
 
-## Çalıştırma
-1. Notebook'ları sırayla çalıştırın (01 → 05). 04 nihai modeli `models/ckd_model.joblib` olarak kaydeder.
-   Alternatif: `python -m src.train`
-2. Arayüzü başlatın:
+**4. Modeli eğitin** (kendi bilgisayarınızdaki paket sürümleriyle uyumlu olması için)
+```bash
+python -m src.train
+```
+
+**5. Arayüzü başlatın**
 ```bash
 streamlit run app/app.py
 ```
-Tarayıcıda `http://localhost:8501` açılır.
+Tarayıcıda `http://localhost:8501` açılır. Kapatmak için terminalde `Ctrl + C`.
+
+**Notebook'lar:** VS Code'da klasörü açın, bir notebook'ta sağ üstten **Select Kernel → .venv** seçip **Run All** deyin. Sırayla 01'den 05'e kadar çalıştırın; 04 modeli de yeniden kaydeder.
 
 ## Kaynaklar
 1. Rubini, L., Soundarapandian, P., Eswaran, P. (2015). Chronic Kidney Disease [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5G020
