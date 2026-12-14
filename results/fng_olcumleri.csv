@@ -1,0 +1,6 @@
+Gereksinim,Ölçüm,Sonuç
+Hız,Tahmin (medyan / en kötü),14.4 ms / 28.6 ms
+Hız,Tahmin + SHAP (medyan / en kötü),18.3 ms / 30.0 ms
+Tekrarlanabilirlik,İki ayrı eğitimde en büyük olasılık farkı,0.0e+00
+Tekrarlanabilirlik,İki ayrı çapraz doğrulamada en büyük olasılık farkı,0.0e+00
+Gizlilik,app.py içinde dosya/veritabanı yazma çağrısı,0

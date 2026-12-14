@@ -1,0 +1,5 @@
+,Brier skoru
+Random Forest + sigmoid kalibrasyon,0.009843071759648906
+XGBoost,0.009867780841886997
+Random Forest (nihai),0.010247305555555555
+Lojistik Regresyon,0.01311030759177678
