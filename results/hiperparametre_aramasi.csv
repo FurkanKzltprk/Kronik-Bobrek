@@ -1,0 +1,4 @@
+Model,Denenen ayar,Varsayılan F1,En iyi F1,Varsayılan duyarlılık,En iyi duyarlılık,En iyi ayar,F1 farkı
+Random Forest,36,0.99,0.9902,0.992,0.996,"{'max_depth': None, 'max_features': 0.5, 'min_samples_leaf': 1, 'n_estimators': 100}",0.0002
+XGBoost,18,0.9939,0.9939,0.992,0.992,"{'learning_rate': 0.1, 'max_depth': 3, 'n_estimators': 300}",0.0
+SVM,12,0.9901,0.9901,0.992,0.992,"{'C': 1, 'gamma': 'scale'}",0.0

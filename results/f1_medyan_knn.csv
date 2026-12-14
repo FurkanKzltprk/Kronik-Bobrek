@@ -1,0 +1,7 @@
+Model,Tüm özellikler - Medyan,Tüm özellikler - KNN,Laboratuvar - Medyan,Laboratuvar - KNN
+Lojistik Regresyon,0.99,0.99,0.988,0.981
+KNN,0.968,0.964,0.982,0.979
+SVM,0.99,0.99,0.99,0.986
+Karar Ağacı,0.982,0.98,0.986,0.978
+Random Forest,0.992,0.99,0.99,0.988
+XGBoost,0.99,0.99,0.994,0.99
