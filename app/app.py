@@ -23,8 +23,9 @@ MODEL_PATH = ROOT / "models" / "ckd_model.joblib"
 st.set_page_config(page_title="KBH Risk Tahmini", page_icon="🩺", layout="wide")
 
 # ------------------------------------------------------------------ görünüm
-INK, MUTED, LINE = "#1C2633", "#5B6876", "#DCE2E8"
-CKD, HEALTHY, AMBER = "#8A2C3B", "#2E7D6B", "#B7791F"
+INK, MUTED, LINE = "#E6EBF0", "#9AA8B5", "#2E3D4B"
+PANEL, PAGE = "#1D2A36", "#15202B"
+CKD, HEALTHY, AMBER, LOW = "#E8778A", "#56C4A4", "#E3AE45", "#7FB3E6"
 
 st.markdown(f"""
 <style>
@@ -43,12 +44,12 @@ input {{ font-variant-numeric: tabular-nums; }}
 
 .ref {{ font-size: .8rem; color: {MUTED}; margin: -.55rem 0 .7rem; font-variant-numeric: tabular-nums; }}
 .flag {{ font-weight: 600; margin-left: .45rem; padding: .05rem .4rem; border-radius: 4px; }}
-.flag.high {{ color: {CKD}; background: #F6E6E8; }}
-.flag.low  {{ color: #1F5F99; background: #E5EEF7; }}
-.flag.ok   {{ color: {HEALTHY}; background: #E3F1ED; }}
-.flag.pos  {{ color: {CKD}; background: #F6E6E8; }}
+.flag.high {{ color: {CKD}; background: rgba(232,119,138,.15); }}
+.flag.low  {{ color: {LOW}; background: rgba(127,179,230,.15); }}
+.flag.ok   {{ color: {HEALTHY}; background: rgba(86,196,164,.14); }}
+.flag.pos  {{ color: {CKD}; background: rgba(232,119,138,.15); }}
 
-.verdict {{ border-left: 6px solid; padding: .9rem 1.1rem; border-radius: 6px; background: #fff; }}
+.verdict {{ border-left: 6px solid; padding: .9rem 1.1rem; border-radius: 6px; background: {PANEL}; border-top: 1px solid {LINE}; border-right: 1px solid {LINE}; border-bottom: 1px solid {LINE}; }}
 .verdict.ckd {{ border-color: {CKD}; }}
 .verdict.healthy {{ border-color: {HEALTHY}; }}
 .verdict h2 {{ margin: 0; font-size: 1.7rem; font-weight: 700; }}
@@ -60,11 +61,11 @@ input {{ font-variant-numeric: tabular-nums; }}
 
 .ruler-wrap {{ margin: 1.1rem 0 .3rem; }}
 .ruler {{ position: relative; height: 14px; border-radius: 7px;
-          background: linear-gradient(90deg, #E3F1ED 0%, #E3F1ED 30%, #FBF1DC 30%, #FBF1DC 70%, #F6E6E8 70%, #F6E6E8 100%);
+          background: linear-gradient(90deg, rgba(86,196,164,.28) 0%, rgba(86,196,164,.28) 30%, rgba(227,174,69,.28) 30%, rgba(227,174,69,.28) 70%, rgba(232,119,138,.28) 70%, rgba(232,119,138,.28) 100%);
           border: 1px solid {LINE}; }}
 .ruler .tick {{ position: absolute; top: -4px; width: 2px; height: 22px; background: {MUTED}; }}
 .ruler .marker {{ position: absolute; top: -7px; width: 18px; height: 26px; margin-left: -9px; border-radius: 4px;
-                  background: {INK}; box-shadow: 0 0 0 3px #fff; }}
+                  background: {INK}; box-shadow: 0 0 0 3px {PANEL}; }}
 .ruler-scale {{ display: flex; justify-content: space-between; font-size: .78rem; color: {MUTED}; margin-top: .45rem; }}
 .ruler-scale span:nth-child(2) {{ color: {AMBER}; font-weight: 600; }}
 </style>
@@ -297,7 +298,7 @@ if predict:
             "Yön": np.where(top.values > 0, "KBH var yönünde", "KBH yok yönünde"),
         })
         chart = alt.Chart(chart_df).mark_bar(cornerRadiusEnd=4, height=18).encode(
-            x=alt.X("Etki:Q", title=None, axis=alt.Axis(grid=True, gridColor="#EEF1F4", labelColor=MUTED,
+            x=alt.X("Etki:Q", title=None, axis=alt.Axis(grid=True, gridColor="#263442", labelColor=MUTED,
                                                          domainColor=LINE, tickColor=LINE)),
             y=alt.Y("Değer:N", sort=list(top.index), title=None,
                     axis=alt.Axis(labelOverlap=False, labelLimit=240, labelFontSize=13, labelColor=INK,
@@ -306,7 +307,7 @@ if predict:
                                                      range=[CKD, HEALTHY]),
                             legend=alt.Legend(orient="bottom", title=None, labelColor=MUTED)),
             tooltip=["Değer", alt.Tooltip("Etki:Q", format=".3f")],
-        ).properties(height=250).configure_view(strokeWidth=0).configure(font="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif")
+        ).properties(height=250, background="transparent").configure_view(strokeWidth=0).configure(font="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif")
         st.altair_chart(chart, width="stretch")
 
 st.divider()
